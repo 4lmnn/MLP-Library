@@ -19,7 +19,7 @@ public partial class Tensor {
 
   public Tensor Transpose() {
     if (Rank == 2) 
-      Transpose(0, 1);
+      return Transpose(0, 1);
     throw new InvalidOperationException("Rank");
   }
 }

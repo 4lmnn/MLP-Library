@@ -137,4 +137,16 @@ public partial class Tensor {
     }
     return true;
   }
+
+  public float[] ToArray() {
+    float[] result = new float[this.Size];
+    if (this.IsContiguous) {
+      Array.Copy(this.data, this.offset, result, 0, this.Size);
+    } else {
+      for (int i = 0; i < this.Size; i++) {
+        result[i] = this.data[GetPhysicalIndex(i)];
+      }
+    }
+    return result;
+  }
 }
