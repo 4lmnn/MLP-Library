@@ -1,12 +1,5 @@
 ﻿namespace LibNeuronalNetwork;
 
-public enum Neuron {
-    Sigmoide,
-    ReLU,
-    Tanh,
-    Linear
-}
-
 public class NeuralNetwork {
     private List<Layer> layers = new List<Layer>();
     private double alfa;
@@ -82,7 +75,7 @@ public class Layer {
 
     private static readonly Random random= new Random();
 
-    public Layer(int inputSize, int outputSize, Neuron neuron) {
+    public Layer(int inputSize, int outputSize, TypeActivation neuron) {
         weights = new double[outputSize][];
         biases  = new double[outputSize];
         outputs = new double[outputSize];
@@ -91,22 +84,22 @@ public class Layer {
         double lim = 0.0;
 
         switch (neuron) {
-            case Neuron.Sigmoide:
+            case TypeActivation.Sigmoide:
                 Activate = z => 1.0 / (1.0 + Math.Exp(-z));
                 Derive = (z, y) => y * (1.0 - y);
                 lim = Math.Sqrt(6.0 / (inputSize + outputSize));
                 break;
-            case Neuron.ReLU:
+            case TypeActivation.ReLU:
                 Activate = z => z > 0 ? z : 0.0;
                 Derive = (z, y) => z > 0 ? 1.0 : 0.0;
                 lim = Math.Sqrt(6.0 / inputSize);
                 break;
-            case Neuron.Tanh:
+            case TypeActivation.Tanh:
                 Activate = z => Math.Tanh(z);
                 Derive = (z, y) => 1.0 - (y * y);
                 lim = Math.Sqrt(6.0 / (inputSize + outputSize));
                 break;
-            case Neuron.Linear:
+            case TypeActivation.Linear:
                 Activate = z => z;
                 Derive = (z, y) => 1.0;
                 lim = Math.Sqrt(2.0 / inputSize);
